@@ -1,0 +1,11 @@
+sensors:
+  updates_per_second: 1
+  mqtt:
+    broker_url: "10.16.11.142"
+    port: 30345
+    # broker_url: "127.0.0.1"
+    # port: 1883
+    topic: "test/cnv1"
+
+web:
+  port: 5001
