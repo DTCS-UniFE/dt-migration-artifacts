@@ -1,0 +1,22 @@
+[masters]
+rossi-control-plane ansible_user=ubuntu ansible_host=10.16.11.142 kubelet_node_ip=10.16.11.142 apiserver_advertise_address=10.16.11.142 apiserver_cert_extra_sans=10.16.11.142 cni_arch=amd64
+
+[workers]
+rossi-worker-1 ansible_user=ubuntu ansible_host=10.16.11.144 kubelet_node_ip=10.16.11.144 cni_arch=amd64
+rossi-worker-2 ansible_user=ubuntu ansible_host=10.16.11.120 kubelet_node_ip=10.16.11.120 cni_arch=amd64
+
+[all:vars]
+ansible_ssh_private_key_file=/home/ubuntu/keys/rossi.pem
+crio_version="v1.32"
+crio_os="deb"
+cri_socket="unix:/run/crio/crio.sock"
+cni_version="v1.4.0"
+kubernetes_version_repo="v1.32"
+kubernetes_os="deb"
+kubernetes_version_pkg="1.32.3"
+runc_version="v1.2.6"
+
+[masters:vars]
+pod_network_cidr=10.244.0.0/16
+flannel_iface_regex=ens3
+chaos_mesh_version="v2.8.0"

@@ -1,0 +1,28 @@
+---
+# tasks file for criu
+- name: Add CRIU ppa repository
+  apt_repository:
+    repo: ppa:criu/ppa
+    state: present
+
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+- name: Install CRIU
+  apt:
+    name: criu
+    state: present
+
+- name: Configure CRI-O to support CRIU
+  copy:
+    dest: /etc/crio/crio.conf.d/98-criu.conf
+    content: |
+      [crio.runtime]
+      enable_criu_support = true
+
+- name: Restart CRI-O
+  systemd_service:
+    name: crio
+    state: restarted
+
